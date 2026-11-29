@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MYSQCrud</title>
+    <meta charset="utf-8">
+    <meta name = "viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel ="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div class="superinfo-bg">
+        <div class="superinfo">
+           <p>Gabriel de Paula Teixeira</p> 
+           <a href="https://wa.me/5514996197273" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+           <p>Trabalho para a disciplina de Banco de Dados e Aplicações</p>
+        </div>
+    </div>
+
+    <header class="menu-bg">
+        <div class="menu">
+            <div class="menu-logo">
+                <a href="#">MYSQCrud</a>
+            </div>
+            <nav class ="menu-nav">
+                <ul>
+                    <li><a href ="#create">Create</a></li>
+                    <li><a href ="#read">Read</a></li>
+                    <li><a href ="#update">Update</a></li>
+                    <li><a href ="#delete">Delete</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1 class="introducao">Aprenda as quatro operações básicas de um banco de dados</h1>
+
+    <section class ="create" id="sobre">
+        <div class="create-info">
+            <h1>Create</h1>
+            <p>O Create é a primeira operação do CRUD e serve para adicionar novos registros a uma tabela do banco de dados. É ela que permite, por exemplo, cadastrar um cliente, registrar um produto no estoque ou criar uma conta de usuário. No MySQL, essa operação é feita com o comando INSERT INTO, que recebe os dados informados e os grava em uma nova linha da tabela. Cada coluna da tabela recebe um valor, que precisa ser compatível com o tipo definido para ela (texto, número, data etc.) e respeitar as regras da tabela, como campos obrigatórios (NOT NULL) e valores únicos. Quando a tabela tem uma chave primária com AUTO_INCREMENT, o próprio MySQL gera o identificador do novo registro, então não é preciso informá-lo.</p>
+            <p>A sintaxe básica é INSERT INTO nome_da_tabela (coluna1, coluna2, coluna3) VALUES (valor1, valor2, valor3);. Primeiro se indica a tabela e, entre parênteses, as colunas que vão receber dados. Depois, com a palavra VALUES, se informam os valores na mesma ordem das colunas, com textos e datas entre aspas simples. Um exemplo prático seria INSERT INTO clientes (nome, email) VALUES ('Ana Souza', 'ana@email.com');, que cria um novo cliente na tabela clientes. Também é possível inserir vários registros de uma só vez, separando os grupos de valores por vírgula: INSERT INTO clientes (nome, email) VALUES ('Ana', 'ana@email.com'), ('Bruno', 'bruno@email.com');. Citar sempre as colunas no comando é uma boa prática, porque evita erros caso a estrutura da tabela mude no futuro.</p>
+        </div>
+        <div class="create-img">
+            <img src="img/create1.jpg" alt="create 1"> 
+        </div>
+                <div class="create-img">
+            <img src="img/create2.jpg" alt="create 2"> 
+        </div>
+    </section>
+
+    <section class = "read" id="read">
+        <div class="read-info">
+            <h1>Read</h1>
+            <p>O Read é a segunda operação do CRUD e serve para consultar e exibir dados que já estão gravados no banco, sem alterá-los. É a operação mais usada no dia a dia: listar os clientes cadastrados, buscar um produto pelo código ou gerar um relatório de vendas. No MySQL, ela é feita com o comando SELECT, que lê os registros de uma ou mais tabelas e devolve o resultado em formato de tabela. Como não modifica nada, é uma operação segura, e pode ser refinada com filtros, ordenação e limites para trazer apenas o que interessa.</p>
+            <p>A sintaxe básica é SELECT colunas FROM nome_da_tabela;. Para trazer todas as colunas, usa-se o asterisco, como em SELECT * FROM clientes;, e para trazer só algumas, listam-se os nomes separados por vírgula: SELECT nome, email FROM clientes;. A cláusula WHERE filtra os registros por uma condição, como em SELECT nome, email FROM clientes WHERE id = 1;. Também é possível ordenar o resultado com ORDER BY (ASC para crescente e DESC para decrescente) e limitar a quantidade de linhas com LIMIT, como em SELECT nome, email FROM clientes ORDER BY nome ASC LIMIT 5;. Citar só as colunas necessárias, em vez de usar sempre *, deixa a consulta mais rápida e clara.</p>
+        </div>
+        <div class="read-img">
+            <img src="img/read1.jpg" alt="read 1">   
+            <img src="img/read2.jpg" alt="read 2">           
+        </div>
+    </section>
+
+    <section class = "update" id="update">
+        <div class="update-info">
+            <h1>Update</h1>
+            <p>O Update é a terceira operação do CRUD e serve para alterar dados de registros que já existem na tabela. Ela é usada quando uma informação muda, como o e-mail ou o telefone de um cliente, o preço de um produto ou a quantidade em estoque. No MySQL, essa operação é feita com o comando UPDATE, que localiza os registros desejados e substitui os valores das colunas indicadas, sem criar nem apagar linhas. O que decide quais registros serão modificados é a cláusula WHERE, que funciona como um filtro, e por isso ela é a parte mais importante do comando.</p>
+            <p>A sintaxe básica é UPDATE nome_da_tabela SET coluna = novo_valor WHERE condição;. Depois do UPDATE vem o nome da tabela, o SET informa a coluna e o novo valor, e o WHERE indica qual registro será alterado, normalmente pela chave primária. Um exemplo prático é UPDATE clientes SET email = 'ana.souza@novo.com' WHERE id = 1;, que muda apenas o e-mail do cliente de id 1. Para alterar mais de uma coluna de uma vez, separam-se as atribuições por vírgula: UPDATE clientes SET nome = 'Bruno Lima Silva', telefone = '(14) 95555-0010' WHERE id = 2;. Se o WHERE for esquecido, o MySQL atualiza todas as linhas da tabela, por isso vale conferir o filtro com um SELECT antes de executar o UPDATE.</p>
+        </div>
+        <div class="update-img">
+            <img src="img/update1.jpg" alt="update 1">   
+            <img src="img/update2.jpg" alt="update 2">           
+        </div>
+    </section>
+
+    <section class = "delete" id="delete">
+        <div class="delete-info">
+            <h1>Delete</h1>
+            <p>O Delete é a quarta e última operação do CRUD e serve para remover registros de uma tabela. Ela é usada quando um dado deixa de ser necessário, como um cliente que pediu o cancelamento do cadastro, um produto descontinuado ou um lançamento feito por engano. No MySQL, essa operação é feita com o comando DELETE, que apaga linhas inteiras da tabela, e não apenas valores de colunas. Assim como no Update, a cláusula WHERE define quais registros serão removidos. Como a exclusão normalmente não pode ser desfeita depois de confirmada, é a operação que exige mais cuidado.</p>
+            <p>A sintaxe básica é DELETE FROM nome_da_tabela WHERE condição;. Depois de DELETE FROM vem o nome da tabela, e o WHERE indica quais linhas serão apagadas, geralmente pela chave primária. Um exemplo prático é DELETE FROM clientes WHERE id = 4;, que remove apenas o cliente de id 4. Também é possível apagar vários registros de uma vez, usando uma condição mais ampla, como DELETE FROM clientes WHERE data_cadastro < '2026-01-01';. Se o WHERE for esquecido, todas as linhas da tabela são apagadas, então vale rodar antes um SELECT com a mesma condição para conferir o que será removido e fazer backup quando os dados forem importantes.</p>
+        </div>
+        <div class="delete-img">
+            <img src="img/delete1.jpg" alt="delete 1">   
+            <img src="img/delete2.jpg" alt="delete 2">           
+        </div>
+    </section>
+
+</body>
+</html>
